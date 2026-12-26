@@ -1,0 +1,1497 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-28 22:40",
+  "purpose": "把“40 题穿搭排序独立标注”的实证结论整理为可被 AI 或脚本直接读取的结构化事实，供论文写作、审稿答复、后续复算使用。",
+  "task": {
+    "name": "穿搭三选一排序（A/B/C 三套方案按契合用户需求程度排序）",
+    "n_questions": 40,
+    "sampling": "从 215 题母表中抽样 40 题：5 个题型 × 8 题，每题型 4 道“参考与模型首选不一致” + 4 道“一致”；随机种子 20261127。",
+    "n_raters": 6,
+    "rater_names": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "rater_note": {
+      "R1": "电脑填写 docx，理由栏全空",
+      "R2": "手机网页，2 题写了并列（2.5 B>A≈C、37.4 C>A≈B）",
+      "R3": "手机网页，23.2 明确未排，实得 39/40；理由栏情绪化但指出题面缺陷",
+      "R4": "自填数字代号，经核对与 R1 非同一人（首选仅 25/40 相同）",
+      "R5": "3 题并列（3.5、3.1、22.1）",
+      "R6": "2 题给出把握度（1.5 高、2.5 低）"
+    }
+  },
+  "definitions": {
+    "first_choice": "取排序字符串的首位字母；含并列时取并列中第一个字母，并在 per_question 的 rater_orders 保留原始 ≈ 记号。",
+    "full_order_match": "整串完全相等（≈ 与 > 都视为不同），因此比 first_choice 严格得多。",
+    "cohen_kappa": "名义型 κ，仅基于首选字母，随机期望用两人合并分布估计。",
+    "weighted_kappa": "把每题拆成 3 个两两偏好（A>B、A>C、B>C，取值 -1/0/1），线性权重 1-|i-j|/2，共 40×3=120 个比较。",
+    "fleiss_kappa": "6 名标注员对同一题的首选一致度，需要 6 人全部有效；19.5 不满足（R3 未排）故不计入，n=39。",
+    "majority": "某候选首获票数 > 有效票数的一半；6 人时需≥4 票，3:2:1 或 3:3 均记为无多数。",
+    "unanimous": "6 人首选完全相同。",
+    "valid_question": "该标注员本题给出了排序（未排、空均视为无效）。"
+  },
+  "results": {
+    "per_rater": {
+      "R1": {
+        "n_valid": 40,
+        "first_choice_match_reference": {
+          "count": 21,
+          "rate": 0.525,
+          "ci95": [
+            37.5,
+            67.1
+          ]
+        },
+        "full_order_match_reference": {
+          "count": 11,
+          "rate": 0.275
+        },
+        "first_choice_match_model": {
+          "count": 20,
+          "rate": 0.5
+        },
+        "full_order_match_model": {
+          "count": 8,
+          "rate": 0.2
+        },
+        "cohen_kappa_vs_reference": 0.2385,
+        "first_choice_distribution": {
+          "A": 0.5,
+          "B": 0.225,
+          "C": 0.275
+        }
+      },
+      "R2": {
+        "n_valid": 40,
+        "first_choice_match_reference": {
+          "count": 17,
+          "rate": 0.425,
+          "ci95": [
+            28.5,
+            57.8
+          ]
+        },
+        "full_order_match_reference": {
+          "count": 8,
+          "rate": 0.2
+        },
+        "first_choice_match_model": {
+          "count": 18,
+          "rate": 0.45
+        },
+        "full_order_match_model": {
+          "count": 10,
+          "rate": 0.25
+        },
+        "cohen_kappa_vs_reference": 0.1296,
+        "first_choice_distribution": {
+          "A": 0.375,
+          "B": 0.4,
+          "C": 0.225
+        }
+      },
+      "R3": {
+        "n_valid": 39,
+        "first_choice_match_reference": {
+          "count": 15,
+          "rate": 0.3846,
+          "ci95": [
+            24.9,
+            54.1
+          ]
+        },
+        "full_order_match_reference": {
+          "count": 6,
+          "rate": 0.1538
+        },
+        "first_choice_match_model": {
+          "count": 16,
+          "rate": 0.4103
+        },
+        "full_order_match_model": {
+          "count": 8,
+          "rate": 0.2051
+        },
+        "cohen_kappa_vs_reference": 0.028,
+        "first_choice_distribution": {
+          "A": 0.462,
+          "B": 0.308,
+          "C": 0.231
+        }
+      },
+      "R4": {
+        "n_valid": 40,
+        "first_choice_match_reference": {
+          "count": 24,
+          "rate": 0.6,
+          "ci95": [
+            44.6,
+            73.7
+          ]
+        },
+        "full_order_match_reference": {
+          "count": 10,
+          "rate": 0.25
+        },
+        "first_choice_match_model": {
+          "count": 18,
+          "rate": 0.45
+        },
+        "full_order_match_model": {
+          "count": 13,
+          "rate": 0.325
+        },
+        "cohen_kappa_vs_reference": 0.3568,
+        "first_choice_distribution": {
+          "A": 0.525,
+          "B": 0.3,
+          "C": 0.175
+        }
+      },
+      "R5": {
+        "n_valid": 40,
+        "first_choice_match_reference": {
+          "count": 16,
+          "rate": 0.4,
+          "ci95": [
+            26.3,
+            55.4
+          ]
+        },
+        "full_order_match_reference": {
+          "count": 6,
+          "rate": 0.15
+        },
+        "first_choice_match_model": {
+          "count": 13,
+          "rate": 0.325
+        },
+        "full_order_match_model": {
+          "count": 1,
+          "rate": 0.025
+        },
+        "cohen_kappa_vs_reference": 0.0698,
+        "first_choice_distribution": {
+          "A": 0.45,
+          "B": 0.425,
+          "C": 0.125
+        }
+      },
+      "R6": {
+        "n_valid": 40,
+        "first_choice_match_reference": {
+          "count": 17,
+          "rate": 0.425,
+          "ci95": [
+            28.5,
+            57.8
+          ]
+        },
+        "full_order_match_reference": {
+          "count": 12,
+          "rate": 0.3
+        },
+        "first_choice_match_model": {
+          "count": 14,
+          "rate": 0.35
+        },
+        "full_order_match_model": {
+          "count": 10,
+          "rate": 0.25
+        },
+        "cohen_kappa_vs_reference": 0.1171,
+        "first_choice_distribution": {
+          "A": 0.4,
+          "B": 0.325,
+          "C": 0.275
+        }
+      }
+    },
+    "pairwise": {
+      "R1|R2": {
+        "n": 40,
+        "first_agree": 17,
+        "first_agree_rate": 0.425,
+        "cohen_kappa": 0.1296,
+        "weighted_kappa": 0.1852
+      },
+      "R1|R3": {
+        "n": 39,
+        "first_agree": 17,
+        "first_agree_rate": 0.4359,
+        "cohen_kappa": 0.109,
+        "weighted_kappa": 0.1618
+      },
+      "R1|R4": {
+        "n": 40,
+        "first_agree": 25,
+        "first_agree_rate": 0.625,
+        "cohen_kappa": 0.397,
+        "weighted_kappa": 0.3231
+      },
+      "R1|R5": {
+        "n": 40,
+        "first_agree": 14,
+        "first_agree_rate": 0.35,
+        "cohen_kappa": -0.0078,
+        "weighted_kappa": 0.0084
+      },
+      "R1|R6": {
+        "n": 40,
+        "first_agree": 24,
+        "first_agree_rate": 0.6,
+        "cohen_kappa": 0.3858,
+        "weighted_kappa": 0.4006
+      },
+      "R2|R3": {
+        "n": 39,
+        "first_agree": 18,
+        "first_agree_rate": 0.4615,
+        "cohen_kappa": 0.1727,
+        "weighted_kappa": 0.0982
+      },
+      "R2|R4": {
+        "n": 40,
+        "first_agree": 16,
+        "first_agree_rate": 0.4,
+        "cohen_kappa": 0.068,
+        "weighted_kappa": 0.2086
+      },
+      "R2|R5": {
+        "n": 40,
+        "first_agree": 18,
+        "first_agree_rate": 0.45,
+        "cohen_kappa": 0.1313,
+        "weighted_kappa": 0.1458
+      },
+      "R2|R6": {
+        "n": 40,
+        "first_agree": 20,
+        "first_agree_rate": 0.5,
+        "cohen_kappa": 0.2403,
+        "weighted_kappa": 0.2386
+      },
+      "R3|R4": {
+        "n": 39,
+        "first_agree": 22,
+        "first_agree_rate": 0.5641,
+        "cohen_kappa": 0.2984,
+        "weighted_kappa": 0.2258
+      },
+      "R3|R5": {
+        "n": 39,
+        "first_agree": 19,
+        "first_agree_rate": 0.4872,
+        "cohen_kappa": 0.1925,
+        "weighted_kappa": 0.1333
+      },
+      "R3|R6": {
+        "n": 39,
+        "first_agree": 17,
+        "first_agree_rate": 0.4359,
+        "cohen_kappa": 0.1307,
+        "weighted_kappa": 0.1272
+      },
+      "R4|R5": {
+        "n": 40,
+        "first_agree": 13,
+        "first_agree_rate": 0.325,
+        "cohen_kappa": -0.0987,
+        "weighted_kappa": 0.003
+      },
+      "R4|R6": {
+        "n": 40,
+        "first_agree": 16,
+        "first_agree_rate": 0.4,
+        "cohen_kappa": 0.0689,
+        "weighted_kappa": 0.1844
+      },
+      "R5|R6": {
+        "n": 40,
+        "first_agree": 17,
+        "first_agree_rate": 0.425,
+        "cohen_kappa": 0.112,
+        "weighted_kappa": 0.1495
+      }
+    },
+    "overall": {
+      "fleiss_kappa": 0.153,
+      "fleiss_kappa_ci95_bootstrap": [
+        0.05,
+        0.247
+      ],
+      "fleiss_kappa_n_items": 39,
+      "fleiss_kappa_excluding_defect_question": 0.136,
+      "mean_pairwise_kappa": 0.155,
+      "pairwise_kappa_range": [
+        -0.0987,
+        0.397
+      ],
+      "kappa_interpretation": "按 Landis & Koch：<0.20 slight（轻微），0.21-0.40 fair，0.41-0.60 moderate。0.153 属 slight。"
+    },
+    "majority_vote": {
+      "n_questions_with_majority": 24,
+      "reference_hits": 16,
+      "reference_rate": 0.667,
+      "reference_ci95": [
+        46.7,
+        82.0
+      ],
+      "model_hits": 13,
+      "model_rate": 0.542,
+      "model_ci95": [
+        35.1,
+        72.1
+      ],
+      "neither": 5,
+      "note": "两组 95% CI 大幅重叠（参考 46.7-82.0 vs 模型 35.1-72.1），故不支持“参考比模型更接近人类判断”的显著性主张。"
+    },
+    "consensus_tiers": {
+      "all_6_votes": 2,
+      "5_of_6": 8,
+      "4_of_6": 13,
+      "no_majority_(<=3_of_6)": 17,
+      "no_majority_rate": 0.425,
+      "no_majority_ci95": [
+        28.5,
+        57.8
+      ]
+    },
+    "unanimous_questions": {
+      "list": [
+        "31.5",
+        "28.4"
+      ],
+      "count": 2,
+      "matching_reference": [
+        "31.5"
+      ]
+    },
+    "high_consensus_5_or_6": {
+      "list": [
+        "13.4",
+        "19.5",
+        "31.5",
+        "28.4",
+        "34.4",
+        "3.1",
+        "35.1",
+        "13.3",
+        "17.3",
+        "25.2"
+      ],
+      "count": 10,
+      "reference_hits": [
+        "13.4",
+        "19.5",
+        "31.5",
+        "35.1",
+        "17.3"
+      ],
+      "model_hits": [
+        "13.4",
+        "19.5",
+        "31.5",
+        "34.4",
+        "35.1"
+      ],
+      "both_reference_and_model_miss": [
+        "28.4",
+        "3.1",
+        "13.3",
+        "25.2"
+      ]
+    },
+    "reference_likely_wrong": {
+      "detail": [
+        {
+          "id": "28.4",
+          "type": "增加单品",
+          "reference_order": "A>B>C",
+          "model_order": "A>B>C",
+          "majority_first_choice": "B",
+          "majority_share": 1.0,
+          "votes": {
+            "B": 6
+          }
+        },
+        {
+          "id": "34.4",
+          "type": "增加单品",
+          "reference_order": "B>C>A",
+          "model_order": "A>B>C",
+          "majority_first_choice": "A",
+          "majority_share": 0.83,
+          "votes": {
+            "A": 5,
+            "B": 1
+          }
+        },
+        {
+          "id": "3.1",
+          "type": "整套推荐",
+          "reference_order": "B>A>C",
+          "model_order": "B>A>C",
+          "majority_first_choice": "A",
+          "majority_share": 0.83,
+          "votes": {
+            "A": 5,
+            "B": 1
+          }
+        },
+        {
+          "id": "13.3",
+          "type": "更换单品",
+          "reference_order": "C>A>B",
+          "model_order": "C>A>B",
+          "majority_first_choice": "A",
+          "majority_share": 0.83,
+          "votes": {
+            "A": 5,
+            "C": 1
+          }
+        },
+        {
+          "id": "25.2",
+          "type": "需求变化",
+          "reference_order": "C>B>A",
+          "model_order": "C>B>A",
+          "majority_first_choice": "B",
+          "majority_share": 0.83,
+          "votes": {
+            "A": 1,
+            "B": 5
+          }
+        }
+      ],
+      "unanimous_but_differs_from_reference": [
+        "28.4"
+      ],
+      "both_reference_and_model_wrong": [
+        "28.4",
+        "3.1",
+        "13.3",
+        "25.2"
+      ],
+      "reference_wrong_but_model_matches_humans": [
+        "34.4"
+      ]
+    },
+    "no_majority_questions": [
+      "2.5",
+      "3.5",
+      "33.5",
+      "25.4",
+      "33.4",
+      "35.4",
+      "34.1",
+      "16.3",
+      "16.4",
+      "22.3",
+      "32.3",
+      "34.3",
+      "4.2",
+      "8.4",
+      "9.2",
+      "21.2"
+    ],
+    "supplementary_audit_215": {
+      "source": "穿搭标注_215题三方错配数据表.csv + output/215题_候选违反约束筛查.xlsx",
+      "questions_with_at_least_one_noncompliant_candidate": 28,
+      "rate": 0.13,
+      "hard_violation_questions": 16,
+      "hard_violation_rate": 0.074,
+      "meaningless_questions_two_of_three_candidates_invalid": [
+        "19.5",
+        "30.3",
+        "32.1"
+      ],
+      "evidence_method": "以“原参考某候选理由自述不满足本题要求”为判据；19.5 另经人工看图核验。属“参考自述级”证据，其余未逐题看图。"
+    }
+  },
+  "per_question": [
+    {
+      "id": "1.5",
+      "type": "围绕固定单品搭配",
+      "reference_order": "A>C>B",
+      "model_order": "B>A>C",
+      "rater_orders": {
+        "R1": "A>C>B",
+        "R2": "B>A>C",
+        "R3": "C>B>A",
+        "R4": "A>B>C",
+        "R5": "A>C>B",
+        "R6": "A>C>B"
+      },
+      "votes_first_choice": {
+        "A": 4,
+        "B": 1,
+        "C": 1
+      },
+      "majority_first_choice": "A",
+      "majority_share": 0.67,
+      "flags": []
+    },
+    {
+      "id": "2.5",
+      "type": "围绕固定单品搭配",
+      "reference_order": "C>B>A",
+      "model_order": "C>A>B",
+      "rater_orders": {
+        "R1": "C>A>B",
+        "R2": "B>A≈C",
+        "R3": "A>C>B",
+        "R4": "C>A>B",
+        "R5": "A>C>B",
+        "R6": "A>B>C"
+      },
+      "votes_first_choice": {
+        "A": 3,
+        "B": 1,
+        "C": 2
+      },
+      "majority_first_choice": null,
+      "majority_share": 0.5,
+      "flags": [
+        "no_majority"
+      ]
+    },
+    {
+      "id": "3.5",
+      "type": "围绕固定单品搭配",
+      "reference_order": "C>B>A",
+      "model_order": "A>C>B",
+      "rater_orders": {
+        "R1": "C>A>B",
+        "R2": "B>A>C",
+        "R3": "B>C>A",
+        "R4": "A>C>B",
+        "R5": "C>A≈B",
+        "R6": "C>B>A"
+      },
+      "votes_first_choice": {
+        "A": 1,
+        "B": 2,
+        "C": 3
+      },
+      "majority_first_choice": null,
+      "majority_share": 0.5,
+      "flags": [
+        "no_majority"
+      ]
+    },
+    {
+      "id": "10.4",
+      "type": "围绕固定单品搭配",
+      "reference_order": "A>C>B",
+      "model_order": "C>B>A",
+      "rater_orders": {
+        "R1": "C>B>A",
+        "R2": "C>B>A",
+        "R3": "C>B>A",
+        "R4": "C>B>A",
+        "R5": "B>C>A",
+        "R6": "B>A>C"
+      },
+      "votes_first_choice": {
+        "B": 2,
+        "C": 4
+      },
+      "majority_first_choice": "C",
+      "majority_share": 0.67,
+      "flags": []
+    },
+    {
+      "id": "13.4",
+      "type": "围绕固定单品搭配",
+      "reference_order": "A>C>B",
+      "model_order": "A>C>B",
+      "rater_orders": {
+        "R1": "A>C>B",
+        "R2": "A>C>B",
+        "R3": "A>C>B",
+        "R4": "A>C>B",
+        "R5": "B>A>C",
+        "R6": "A>C>B"
+      },
+      "votes_first_choice": {
+        "A": 5,
+        "B": 1
+      },
+      "majority_first_choice": "A",
+      "majority_share": 0.83,
+      "flags": [
+        "high_consensus_matches_reference",
+        "high_consensus_matches_model"
+      ]
+    },
+    {
+      "id": "19.5",
+      "type": "围绕固定单品搭配",
+      "reference_order": "C>A>B",
+      "model_order": "C>B>A",
+      "rater_orders": {
+        "R1": "C>A>B",
+        "R2": "C>A>B",
+        "R3": "C>B>A",
+        "R4": "A>C>B",
+        "R5": "C>A>B",
+        "R6": "C>A>B"
+      },
+      "votes_first_choice": {
+        "A": 1,
+        "C": 5
+      },
+      "majority_first_choice": "C",
+      "majority_share": 0.83,
+      "flags": [
+        "defect_question",
+        "high_consensus_matches_reference",
+        "high_consensus_matches_model"
+      ]
+    },
+    {
+      "id": "31.5",
+      "type": "围绕固定单品搭配",
+      "reference_order": "B>A>C",
+      "model_order": "B>A>C",
+      "rater_orders": {
+        "R1": "B>C>A",
+        "R2": "B>C>A",
+        "R3": "B>C>A",
+        "R4": "B>C>A",
+        "R5": "B>C>A",
+        "R6": "B>C>A"
+      },
+      "votes_first_choice": {
+        "B": 6
+      },
+      "majority_first_choice": "B",
+      "majority_share": 1.0,
+      "flags": [
+        "unanimous",
+        "high_consensus_matches_reference",
+        "high_consensus_matches_model"
+      ]
+    },
+    {
+      "id": "33.5",
+      "type": "围绕固定单品搭配",
+      "reference_order": "B>C>A",
+      "model_order": "A>B>C",
+      "rater_orders": {
+        "R1": "C>A>B",
+        "R2": "A>B>C",
+        "R3": "C>A>B",
+        "R4": "B>C>A",
+        "R5": "A>C>B",
+        "R6": "C>B>A"
+      },
+      "votes_first_choice": {
+        "A": 2,
+        "B": 1,
+        "C": 3
+      },
+      "majority_first_choice": null,
+      "majority_share": 0.5,
+      "flags": [
+        "no_majority"
+      ]
+    },
+    {
+      "id": "13.5",
+      "type": "增加单品",
+      "reference_order": "A>C>B",
+      "model_order": "A>C>B",
+      "rater_orders": {
+        "R1": "A>C>B",
+        "R2": "C>A>B",
+        "R3": "A>C>B",
+        "R4": "A>C>B",
+        "R5": "A>B>C",
+        "R6": "C>A>B"
+      },
+      "votes_first_choice": {
+        "A": 4,
+        "C": 2
+      },
+      "majority_first_choice": "A",
+      "majority_share": 0.67,
+      "flags": []
+    },
+    {
+      "id": "21.4",
+      "type": "增加单品",
+      "reference_order": "A>B>C",
+      "model_order": "C>A>B",
+      "rater_orders": {
+        "R1": "C>A≈B",
+        "R2": "A>C>B",
+        "R3": "A>B>C",
+        "R4": "B>C>A",
+        "R5": "A>B>C",
+        "R6": "A>C>B"
+      },
+      "votes_first_choice": {
+        "A": 4,
+        "B": 1,
+        "C": 1
+      },
+      "majority_first_choice": "A",
+      "majority_share": 0.67,
+      "flags": []
+    },
+    {
+      "id": "25.4",
+      "type": "增加单品",
+      "reference_order": "C>A>B",
+      "model_order": "C>A>B",
+      "rater_orders": {
+        "R1": "A≈C>B",
+        "R2": "C>A>B",
+        "R3": "A>B>C",
+        "R4": "C>A>B",
+        "R5": "A>C>B",
+        "R6": "C>A>B"
+      },
+      "votes_first_choice": {
+        "A": 3,
+        "C": 3
+      },
+      "majority_first_choice": null,
+      "majority_share": 0.5,
+      "flags": [
+        "no_majority"
+      ]
+    },
+    {
+      "id": "28.4",
+      "type": "增加单品",
+      "reference_order": "A>B>C",
+      "model_order": "A>B>C",
+      "rater_orders": {
+        "R1": "B>C>A",
+        "R2": "B>A>C",
+        "R3": "B>A>C",
+        "R4": "B>A>C",
+        "R5": "B>C>A",
+        "R6": "B>C>A"
+      },
+      "votes_first_choice": {
+        "B": 6
+      },
+      "majority_first_choice": "B",
+      "majority_share": 1.0,
+      "flags": [
+        "unanimous"
+      ]
+    },
+    {
+      "id": "33.4",
+      "type": "增加单品",
+      "reference_order": "A>B>C",
+      "model_order": "A>B>C",
+      "rater_orders": {
+        "R1": "C>B>A",
+        "R2": "B>C>A",
+        "R3": "A>C>B",
+        "R4": "A>B>C",
+        "R5": "A>C>B",
+        "R6": "B>A>C"
+      },
+      "votes_first_choice": {
+        "A": 3,
+        "B": 2,
+        "C": 1
+      },
+      "majority_first_choice": null,
+      "majority_share": 0.5,
+      "flags": [
+        "no_majority"
+      ]
+    },
+    {
+      "id": "34.4",
+      "type": "增加单品",
+      "reference_order": "B>C>A",
+      "model_order": "A>B>C",
+      "rater_orders": {
+        "R1": "A>C>B",
+        "R2": "A>B>C",
+        "R3": "A>C>B",
+        "R4": "A>B>C",
+        "R5": "B>A>C",
+        "R6": "A>B>C"
+      },
+      "votes_first_choice": {
+        "A": 5,
+        "B": 1
+      },
+      "majority_first_choice": "A",
+      "majority_share": 0.83,
+      "flags": [
+        "high_consensus_matches_model"
+      ]
+    },
+    {
+      "id": "35.4",
+      "type": "增加单品",
+      "reference_order": "B>C>A",
+      "model_order": "A>C>B",
+      "rater_orders": {
+        "R1": "B>A>C",
+        "R2": "A>B>C",
+        "R3": "A>B>C",
+        "R4": "B>A>C",
+        "R5": "A>C>B",
+        "R6": "B>C>A"
+      },
+      "votes_first_choice": {
+        "A": 3,
+        "B": 3
+      },
+      "majority_first_choice": null,
+      "majority_share": 0.5,
+      "flags": [
+        "no_majority"
+      ]
+    },
+    {
+      "id": "37.4",
+      "type": "增加单品",
+      "reference_order": "B>A>C",
+      "model_order": "C>A>B",
+      "rater_orders": {
+        "R1": "C>A≈B",
+        "R2": "C>A≈B",
+        "R3": "B>C>A",
+        "R4": "B>C>A",
+        "R5": "C>B>A",
+        "R6": "C>B>A"
+      },
+      "votes_first_choice": {
+        "B": 2,
+        "C": 4
+      },
+      "majority_first_choice": "C",
+      "majority_share": 0.67,
+      "flags": []
+    },
+    {
+      "id": "3.1",
+      "type": "整套推荐",
+      "reference_order": "B>A>C",
+      "model_order": "B>A>C",
+      "rater_orders": {
+        "R1": "A>B>C",
+        "R2": "A>B>C",
+        "R3": "A>C>B",
+        "R4": "A>B>C",
+        "R5": "B>A≈C",
+        "R6": "A>B>C"
+      },
+      "votes_first_choice": {
+        "A": 5,
+        "B": 1
+      },
+      "majority_first_choice": "A",
+      "majority_share": 0.83,
+      "flags": []
+    },
+    {
+      "id": "4.1",
+      "type": "整套推荐",
+      "reference_order": "A>C>B",
+      "model_order": "A>C>B",
+      "rater_orders": {
+        "R1": "A≈C>B",
+        "R2": "A>B>C",
+        "R3": "A>C>B",
+        "R4": "A>C>B",
+        "R5": "B>A>C",
+        "R6": "C>A>B"
+      },
+      "votes_first_choice": {
+        "A": 4,
+        "B": 1,
+        "C": 1
+      },
+      "majority_first_choice": "A",
+      "majority_share": 0.67,
+      "flags": []
+    },
+    {
+      "id": "20.1",
+      "type": "整套推荐",
+      "reference_order": "A>B>C",
+      "model_order": "A>B>C",
+      "rater_orders": {
+        "R1": "A>B>C",
+        "R2": "A>C>B",
+        "R3": "C>A>B",
+        "R4": "C>A>B",
+        "R5": "A>C>B",
+        "R6": "A>B>C"
+      },
+      "votes_first_choice": {
+        "A": 4,
+        "C": 2
+      },
+      "majority_first_choice": "A",
+      "majority_share": 0.67,
+      "flags": []
+    },
+    {
+      "id": "22.1",
+      "type": "整套推荐",
+      "reference_order": "B>A>C",
+      "model_order": "C>B>A",
+      "rater_orders": {
+        "R1": "A>B>C",
+        "R2": "B>C>A",
+        "R3": "B>A>C",
+        "R4": "B>C>A",
+        "R5": "B≈C>A",
+        "R6": "A>B>C"
+      },
+      "votes_first_choice": {
+        "A": 2,
+        "B": 4
+      },
+      "majority_first_choice": "B",
+      "majority_share": 0.67,
+      "flags": []
+    },
+    {
+      "id": "34.1",
+      "type": "整套推荐",
+      "reference_order": "A>C>B",
+      "model_order": "B>A>C",
+      "rater_orders": {
+        "R1": "A≈C>B",
+        "R2": "B>C>A",
+        "R3": "C>B>A",
+        "R4": "A>C>B",
+        "R5": "B>C>A",
+        "R6": "C>A>B"
+      },
+      "votes_first_choice": {
+        "A": 2,
+        "B": 2,
+        "C": 2
+      },
+      "majority_first_choice": null,
+      "majority_share": 0.33,
+      "flags": [
+        "no_majority"
+      ]
+    },
+    {
+      "id": "35.1",
+      "type": "整套推荐",
+      "reference_order": "A>C>B",
+      "model_order": "A>B>C",
+      "rater_orders": {
+        "R1": "A>C>B",
+        "R2": "A>B>C",
+        "R3": "C>B>A",
+        "R4": "A>B>C",
+        "R5": "A>C>B",
+        "R6": "A>B>C"
+      },
+      "votes_first_choice": {
+        "A": 5,
+        "C": 1
+      },
+      "majority_first_choice": "A",
+      "majority_share": 0.83,
+      "flags": [
+        "high_consensus_matches_reference",
+        "high_consensus_matches_model"
+      ]
+    },
+    {
+      "id": "37.1",
+      "type": "整套推荐",
+      "reference_order": "C>A>B",
+      "model_order": "B>C>A",
+      "rater_orders": {
+        "R1": "B>A>C",
+        "R2": "C>A>B",
+        "R3": "C>B>A",
+        "R4": "C>B>A",
+        "R5": "C>A>B",
+        "R6": "A>C>B"
+      },
+      "votes_first_choice": {
+        "A": 1,
+        "B": 1,
+        "C": 4
+      },
+      "majority_first_choice": "C",
+      "majority_share": 0.67,
+      "flags": []
+    },
+    {
+      "id": "39.1",
+      "type": "整套推荐",
+      "reference_order": "A>C>B",
+      "model_order": "B>C>A",
+      "rater_orders": {
+        "R1": "A≈B>C",
+        "R2": "A>C>B",
+        "R3": "B>C>A",
+        "R4": "A>B>C",
+        "R5": "B>A>C",
+        "R6": "A>C>B"
+      },
+      "votes_first_choice": {
+        "A": 4,
+        "B": 2
+      },
+      "majority_first_choice": "A",
+      "majority_share": 0.67,
+      "flags": []
+    },
+    {
+      "id": "13.3",
+      "type": "更换单品",
+      "reference_order": "C>A>B",
+      "model_order": "C>A>B",
+      "rater_orders": {
+        "R1": "A>B>C",
+        "R2": "C>A>B",
+        "R3": "A≈C>B",
+        "R4": "A>C>B",
+        "R5": "A>C>B",
+        "R6": "A>C>B"
+      },
+      "votes_first_choice": {
+        "A": 5,
+        "C": 1
+      },
+      "majority_first_choice": "A",
+      "majority_share": 0.83,
+      "flags": []
+    },
+    {
+      "id": "16.3",
+      "type": "更换单品",
+      "reference_order": "C>A>B",
+      "model_order": "B>A>C",
+      "rater_orders": {
+        "R1": "A>B>C",
+        "R2": "B>A>C",
+        "R3": "B>C>A",
+        "R4": "A>B>C",
+        "R5": "A>C>B",
+        "R6": "B>A>C"
+      },
+      "votes_first_choice": {
+        "A": 3,
+        "B": 3
+      },
+      "majority_first_choice": null,
+      "majority_share": 0.5,
+      "flags": [
+        "no_majority"
+      ]
+    },
+    {
+      "id": "16.4",
+      "type": "更换单品",
+      "reference_order": "A>C>B",
+      "model_order": "A>B>C",
+      "rater_orders": {
+        "R1": "B>C>A",
+        "R2": "C>A>B",
+        "R3": "A>B>C",
+        "R4": "A>C>B",
+        "R5": "A>C>B",
+        "R6": "B>C>A"
+      },
+      "votes_first_choice": {
+        "A": 3,
+        "B": 2,
+        "C": 1
+      },
+      "majority_first_choice": null,
+      "majority_share": 0.5,
+      "flags": [
+        "no_majority"
+      ]
+    },
+    {
+      "id": "17.3",
+      "type": "更换单品",
+      "reference_order": "B>C>A",
+      "model_order": "A>B>C",
+      "rater_orders": {
+        "R1": "B>C>A",
+        "R2": "C>A>B",
+        "R3": "B>C>A",
+        "R4": "B>A>C",
+        "R5": "B>A>C",
+        "R6": "B>C>A"
+      },
+      "votes_first_choice": {
+        "B": 5,
+        "C": 1
+      },
+      "majority_first_choice": "B",
+      "majority_share": 0.83,
+      "flags": [
+        "high_consensus_matches_reference"
+      ]
+    },
+    {
+      "id": "22.3",
+      "type": "更换单品",
+      "reference_order": "A>B>C",
+      "model_order": "C>A>B",
+      "rater_orders": {
+        "R1": "C>A>B",
+        "R2": "A>C>B",
+        "R3": "B>C>A",
+        "R4": "C>A>B",
+        "R5": "B>C>A",
+        "R6": "B>C>A"
+      },
+      "votes_first_choice": {
+        "A": 1,
+        "B": 3,
+        "C": 2
+      },
+      "majority_first_choice": null,
+      "majority_share": 0.5,
+      "flags": [
+        "no_majority"
+      ]
+    },
+    {
+      "id": "32.3",
+      "type": "更换单品",
+      "reference_order": "A>B>C",
+      "model_order": "C>B>A",
+      "rater_orders": {
+        "R1": "A>B>C",
+        "R2": "B>A>C",
+        "R3": "B>C>A",
+        "R4": "A>C>B",
+        "R5": "B>A>C",
+        "R6": "A>B>C"
+      },
+      "votes_first_choice": {
+        "A": 3,
+        "B": 3
+      },
+      "majority_first_choice": null,
+      "majority_share": 0.5,
+      "flags": [
+        "no_majority"
+      ]
+    },
+    {
+      "id": "34.3",
+      "type": "更换单品",
+      "reference_order": "A>B>C",
+      "model_order": "A>B>C",
+      "rater_orders": {
+        "R1": "C>B>A",
+        "R2": "B>A>C",
+        "R3": "A>C>B",
+        "R4": "A>B>C",
+        "R5": "B>A>C",
+        "R6": "B>A>C"
+      },
+      "votes_first_choice": {
+        "A": 2,
+        "B": 3,
+        "C": 1
+      },
+      "majority_first_choice": null,
+      "majority_share": 0.5,
+      "flags": [
+        "no_majority"
+      ]
+    },
+    {
+      "id": "42.3",
+      "type": "更换单品",
+      "reference_order": "A>C>B",
+      "model_order": "A>B>C",
+      "rater_orders": {
+        "R1": "A>B>C",
+        "R2": "A>B>C",
+        "R3": "C>A≈B",
+        "R4": "A>C>B",
+        "R5": "B>A>C",
+        "R6": "A>C>B"
+      },
+      "votes_first_choice": {
+        "A": 4,
+        "B": 1,
+        "C": 1
+      },
+      "majority_first_choice": "A",
+      "majority_share": 0.67,
+      "flags": []
+    },
+    {
+      "id": "4.2",
+      "type": "需求变化",
+      "reference_order": "C>B>A",
+      "model_order": "A>C>B",
+      "rater_orders": {
+        "R1": "A≈C>B",
+        "R2": "B>A>C",
+        "R3": "A>C>B",
+        "R4": "A>C>B",
+        "R5": "B>A>C",
+        "R6": "C>A>B"
+      },
+      "votes_first_choice": {
+        "A": 3,
+        "B": 2,
+        "C": 1
+      },
+      "majority_first_choice": null,
+      "majority_share": 0.5,
+      "flags": [
+        "no_majority"
+      ]
+    },
+    {
+      "id": "6.2",
+      "type": "需求变化",
+      "reference_order": "C>A>B",
+      "model_order": "B>A>C",
+      "rater_orders": {
+        "R1": "B≈C>A",
+        "R2": "A>B>C",
+        "R3": "A>B≈C",
+        "R4": "A>C>B",
+        "R5": "A>B>C",
+        "R6": "B>A>C"
+      },
+      "votes_first_choice": {
+        "A": 4,
+        "B": 2
+      },
+      "majority_first_choice": "A",
+      "majority_share": 0.67,
+      "flags": []
+    },
+    {
+      "id": "8.4",
+      "type": "需求变化",
+      "reference_order": "A>B>C",
+      "model_order": "C>A>B",
+      "rater_orders": {
+        "R1": "A>B>C",
+        "R2": "A>B>C",
+        "R3": "B>A≈C",
+        "R4": "B>C>A",
+        "R5": "A>C>B",
+        "R6": "C>A>B"
+      },
+      "votes_first_choice": {
+        "A": 3,
+        "B": 2,
+        "C": 1
+      },
+      "majority_first_choice": null,
+      "majority_share": 0.5,
+      "flags": [
+        "no_majority"
+      ]
+    },
+    {
+      "id": "9.2",
+      "type": "需求变化",
+      "reference_order": "A>B>C",
+      "model_order": "A>B>C",
+      "rater_orders": {
+        "R1": "A>B≈C",
+        "R2": "B>A>C",
+        "R3": "A>B≈C",
+        "R4": "A>C>B",
+        "R5": "B>C>A",
+        "R6": "B>C>A"
+      },
+      "votes_first_choice": {
+        "A": 3,
+        "B": 3
+      },
+      "majority_first_choice": null,
+      "majority_share": 0.5,
+      "flags": [
+        "no_majority"
+      ]
+    },
+    {
+      "id": "21.2",
+      "type": "需求变化",
+      "reference_order": "B>A>C",
+      "model_order": "C>B>A",
+      "rater_orders": {
+        "R1": "B>C>A",
+        "R2": "B>C>A",
+        "R3": "A>B≈C",
+        "R4": "B>C>A",
+        "R5": "A>C>B",
+        "R6": "A>B>C"
+      },
+      "votes_first_choice": {
+        "A": 3,
+        "B": 3
+      },
+      "majority_first_choice": null,
+      "majority_share": 0.5,
+      "flags": [
+        "no_majority"
+      ]
+    },
+    {
+      "id": "23.2",
+      "type": "需求变化",
+      "reference_order": "C>B>A",
+      "model_order": "C>B>A",
+      "rater_orders": {
+        "R1": "C>B>A",
+        "R2": "B>A>C",
+        "R3": "未排",
+        "R4": "C>A>B",
+        "R5": "A>C>B",
+        "R6": "C>B>A"
+      },
+      "votes_first_choice": {
+        "A": 1,
+        "B": 1,
+        "C": 3
+      },
+      "majority_first_choice": "C",
+      "majority_share": 0.6,
+      "flags": []
+    },
+    {
+      "id": "25.2",
+      "type": "需求变化",
+      "reference_order": "C>B>A",
+      "model_order": "C>B>A",
+      "rater_orders": {
+        "R1": "B>C>A",
+        "R2": "B>C>A",
+        "R3": "B≈C>A",
+        "R4": "B>C>A",
+        "R5": "A>B>C",
+        "R6": "B>C>A"
+      },
+      "votes_first_choice": {
+        "A": 1,
+        "B": 5
+      },
+      "majority_first_choice": "B",
+      "majority_share": 0.83,
+      "flags": []
+    },
+    {
+      "id": "40.2",
+      "type": "需求变化",
+      "reference_order": "A>B>C",
+      "model_order": "A>C>B",
+      "rater_orders": {
+        "R1": "A>B>C",
+        "R2": "A>B>C",
+        "R3": "A>B≈C",
+        "R4": "B>A>C",
+        "R5": "C>A>B",
+        "R6": "A>C>B"
+      },
+      "votes_first_choice": {
+        "A": 4,
+        "B": 1,
+        "C": 1
+      },
+      "majority_first_choice": "A",
+      "majority_share": 0.67,
+      "flags": []
+    }
+  ],
+  "verified_claims": [
+    {
+      "id": "C1",
+      "text": "6 名独立标注员对 40 题首选排序的 Fleiss κ = 0.153（95% CI 0.050-0.247），属 slight 一致性。",
+      "evidence": "results.overall.fleiss_kappa"
+    },
+    {
+      "id": "C2",
+      "text": "40 题中 16 题（40.0%，95% CI 26.3-55.4）6 人凑不出过半多数。",
+      "evidence": "results.consensus_tiers"
+    },
+    {
+      "id": "C3",
+      "text": "28.4 一题 6 人首选全为 B，而参考与模型均把 A 排第一。",
+      "evidence": "per_question[id=28.4]；题面为“音乐厅怕冷，补一件披肩或外套，不要太隆重”"
+    },
+    {
+      "id": "C4",
+      "text": "5-6 人高共识的 10 题中，参考命中 5 题、模型命中 6 题；其中 4 题（28.4、3.1、13.3、25.2）参考与模型同时与人相反。",
+      "evidence": "results.high_consensus_5_or_6"
+    },
+    {
+      "id": "C5",
+      "text": "19.5 的候选 A（短袖衬衫）与 B（无袖马甲）都不满足原题“长袖外搭”，仅 C 合格，故该题 A/B 位次差异不含信息。",
+      "evidence": "supplementary_audit_215 + 看图核验"
+    },
+    {
+      "id": "C6",
+      "text": "R1 与 R4 的 κ 达 0.397，而 R4 与 R5 为 -0.099，说明分歧呈“两派”结构而非均匀噪声。",
+      "evidence": "results.pairwise"
+    }
+  ],
+  "rejected_claims": [
+    {
+      "text": "模型与参考排序错配率 53.5%，说明模型失败。",
+      "why": "错配率度量的是“模型 vs 一份参考标注”，而参考本身人际 κ 仅 0.15；该数字不能读作模型性能。"
+    },
+    {
+      "text": "参考排序比模型更贴近人类判断。",
+      "why": "多数票 66.7% vs 54.2%，但 95% CI 重叠（46.7-82.0 vs 35.1-72.1），差异不显著。"
+    },
+    {
+      "text": "标注员不一致是因为题目有缺陷。",
+      "why": "剔除已确认缺陷题 19.5 后 Fleiss κ 由 0.153 降至 0.136，下降而非上升，说明缺陷题不是低一致度的主因。"
+    },
+    {
+      "text": "人越多一致性会收敛到真值。",
+      "why": "κ 随人数变化为 3 人 0.274 → 4 人 0.190 → 5 人 0.139 → 6 人 0.153，稳定在低位，未收敛。"
+    }
+  ],
+  "writing_rules": [
+    "任何比率都必须给出 n/分母（如 16/24），不得只写百分比。",
+    "κ 值必须标注类型（首选名义 κ / 加权 κ / Fleiss κ）与样本量。",
+    "涉及“参考错”的表述必须限定为“在 X 题上被 5-6 人一致否决”，不得写“参考排序错误率达 X%”。",
+    "不得把多数票当作真值后宣称模型“错”；只能表述为“与多数人类排序一致/不一致”。",
+    "19.5 在任何排序一致性分析中应单列或剔除，理由是候选集违反约束。"
+  ],
+  "open_items": [
+    "第 7+ 名标注员未回收；若补充，需按同一脚本重算并更新本文件。",
+    "28.4、3.1、13.3、25.2 四题的原始图片尚未逐张回看确认参考方的依据。",
+    "215 题中另外 27 题（除 19.5/30.3/32.1 外）的违反判定仍为“参考自述级”，未看图核验。"
+  ],
+  "data_files": {
+    "per_question_csv": "data/标注回收_六人明细.csv",
+    "raw_answers": "由各标注员粘贴文本解析，原件见会话记录",
+    "summary_xlsx": "output/40题_标注回收_汇总.xlsx",
+    "constraint_audit_xlsx": "output/215题_候选违反约束筛查.xlsx",
+    "scripts": [
+      "code/annotation_agg.py（指标计算）",
+      "code/annotation_report.py（xlsx 生成）"
+    ]
+  }
+}

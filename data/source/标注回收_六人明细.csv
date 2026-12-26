@@ -1,0 +1,41 @@
+﻿题号,题目名,参考,模型,a1,a2,a3,a4,a5,a6,多数首选,票型
+1.5,围绕固定单品搭配,A>C>B,B>A>C,A>C>B,B>A>C,C>B>A,A>B>C,A>C>B,A>C>B,A,A4 B1 C1
+2.5,围绕固定单品搭配,C>B>A,C>A>B,C>A>B,B>A≈C,A>C>B,C>A>B,A>C>B,A>B>C,,A3 B1 C2
+3.5,围绕固定单品搭配,C>B>A,A>C>B,C>A>B,B>A>C,B>C>A,A>C>B,C>A≈B,C>B>A,,A1 B2 C3
+10.4,围绕固定单品搭配,A>C>B,C>B>A,C>B>A,C>B>A,C>B>A,C>B>A,B>C>A,B>A>C,C,B2 C4
+13.4,围绕固定单品搭配,A>C>B,A>C>B,A>C>B,A>C>B,A>C>B,A>C>B,B>A>C,A>C>B,A,A5 B1
+19.5,围绕固定单品搭配,C>A>B,C>B>A,C>A>B,C>A>B,C>B>A,A>C>B,C>A>B,C>A>B,C,A1 C5
+31.5,围绕固定单品搭配,B>A>C,B>A>C,B>C>A,B>C>A,B>C>A,B>C>A,B>C>A,B>C>A,B,B6
+33.5,围绕固定单品搭配,B>C>A,A>B>C,C>A>B,A>B>C,C>A>B,B>C>A,A>C>B,C>B>A,,A2 B1 C3
+13.5,增加单品,A>C>B,A>C>B,A>C>B,C>A>B,A>C>B,A>C>B,A>B>C,C>A>B,A,A4 C2
+21.4,增加单品,A>B>C,C>A>B,C>A≈B,A>C>B,A>B>C,B>C>A,A>B>C,A>C>B,A,A4 B1 C1
+25.4,增加单品,C>A>B,C>A>B,A≈C>B,C>A>B,A>B>C,C>A>B,A>C>B,C>A>B,,A3 C3
+28.4,增加单品,A>B>C,A>B>C,B>C>A,B>A>C,B>A>C,B>A>C,B>C>A,B>C>A,B,B6
+33.4,增加单品,A>B>C,A>B>C,C>B>A,B>C>A,A>C>B,A>B>C,A>C>B,B>A>C,,A3 B2 C1
+34.4,增加单品,B>C>A,A>B>C,A>C>B,A>B>C,A>C>B,A>B>C,B>A>C,A>B>C,A,A5 B1
+35.4,增加单品,B>C>A,A>C>B,B>A>C,A>B>C,A>B>C,B>A>C,A>C>B,B>C>A,,A3 B3
+37.4,增加单品,B>A>C,C>A>B,C>A≈B,C>A≈B,B>C>A,B>C>A,C>B>A,C>B>A,C,B2 C4
+3.1,整套推荐,B>A>C,B>A>C,A>B>C,A>B>C,A>C>B,A>B>C,B>A≈C,A>B>C,A,A5 B1
+4.1,整套推荐,A>C>B,A>C>B,A≈C>B,A>B>C,A>C>B,A>C>B,B>A>C,C>A>B,A,A4 B1 C1
+20.1,整套推荐,A>B>C,A>B>C,A>B>C,A>C>B,C>A>B,C>A>B,A>C>B,A>B>C,A,A4 C2
+22.1,整套推荐,B>A>C,C>B>A,A>B>C,B>C>A,B>A>C,B>C>A,B≈C>A,A>B>C,B,A2 B4
+34.1,整套推荐,A>C>B,B>A>C,A≈C>B,B>C>A,C>B>A,A>C>B,B>C>A,C>A>B,,A2 B2 C2
+35.1,整套推荐,A>C>B,A>B>C,A>C>B,A>B>C,C>B>A,A>B>C,A>C>B,A>B>C,A,A5 C1
+37.1,整套推荐,C>A>B,B>C>A,B>A>C,C>A>B,C>B>A,C>B>A,C>A>B,A>C>B,C,A1 B1 C4
+39.1,整套推荐,A>C>B,B>C>A,A≈B>C,A>C>B,B>C>A,A>B>C,B>A>C,A>C>B,A,A4 B2
+13.3,更换单品,C>A>B,C>A>B,A>B>C,C>A>B,A≈C>B,A>C>B,A>C>B,A>C>B,A,A5 C1
+16.3,更换单品,C>A>B,B>A>C,A>B>C,B>A>C,B>C>A,A>B>C,A>C>B,B>A>C,,A3 B3
+16.4,更换单品,A>C>B,A>B>C,B>C>A,C>A>B,A>B>C,A>C>B,A>C>B,B>C>A,,A3 B2 C1
+17.3,更换单品,B>C>A,A>B>C,B>C>A,C>A>B,B>C>A,B>A>C,B>A>C,B>C>A,B,B5 C1
+22.3,更换单品,A>B>C,C>A>B,C>A>B,A>C>B,B>C>A,C>A>B,B>C>A,B>C>A,,A1 B3 C2
+32.3,更换单品,A>B>C,C>B>A,A>B>C,B>A>C,B>C>A,A>C>B,B>A>C,A>B>C,,A3 B3
+34.3,更换单品,A>B>C,A>B>C,C>B>A,B>A>C,A>C>B,A>B>C,B>A>C,B>A>C,,A2 B3 C1
+42.3,更换单品,A>C>B,A>B>C,A>B>C,A>B>C,C>A≈B,A>C>B,B>A>C,A>C>B,A,A4 B1 C1
+4.2,需求变化,C>B>A,A>C>B,A≈C>B,B>A>C,A>C>B,A>C>B,B>A>C,C>A>B,,A3 B2 C1
+6.2,需求变化,C>A>B,B>A>C,B≈C>A,A>B>C,A>B≈C,A>C>B,A>B>C,B>A>C,A,A4 B2
+8.4,需求变化,A>B>C,C>A>B,A>B>C,A>B>C,B>A≈C,B>C>A,A>C>B,C>A>B,,A3 B2 C1
+9.2,需求变化,A>B>C,A>B>C,A>B≈C,B>A>C,A>B≈C,A>C>B,B>C>A,B>C>A,,A3 B3
+21.2,需求变化,B>A>C,C>B>A,B>C>A,B>C>A,A>B≈C,B>C>A,A>C>B,A>B>C,,A3 B3
+23.2,需求变化,C>B>A,C>B>A,C>B>A,B>A>C,未排,C>A>B,A>C>B,C>B>A,C,A1 B1 C3
+25.2,需求变化,C>B>A,C>B>A,B>C>A,B>C>A,B≈C>A,B>C>A,A>B>C,B>C>A,B,A1 B5
+40.2,需求变化,A>B>C,A>C>B,A>B>C,A>B>C,A>B≈C,B>A>C,C>A>B,A>C>B,A,A4 B1 C1

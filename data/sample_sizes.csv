@@ -1,0 +1,9 @@
+stage,items,denominator,share
+All items,410,,
+Fully annotated,199,410,48.5%
+With hard criteria and fuzzy intent,177,410,43.2%
+In review comparison (Cases 1-22 and 30-43),180,410,43.9%
+Fully annotated and in review,109,410,26.6%
+Ranked by six annotators,36,180,20.0%
+With Sonnet output (trial and after freeze),145,180,80.6%
+Of which after prompt freeze,105,145,72.4%

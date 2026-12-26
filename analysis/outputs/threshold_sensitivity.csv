@@ -1,0 +1,5 @@
+﻿threshold,n_items_with_majority,share_no_majority,ref_hit_rate,model_hit_rate,n_majority_eq_ref,n_majority_eq_model
+>1/2（本文采用）,24,0.4,0.667,0.542,16,13
+>=2/3,23,0.425,0.652,0.522,15,12
+>=5/6,10,0.75,0.5,0.5,5,5
+全票一致,2,0.95,0.5,0.5,1,1

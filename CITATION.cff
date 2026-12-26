@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "Outfit-Ranking Benchmark for Digital Wardrobes: Archived Dataset and Analysis Scripts"
+message: "If you use this dataset, please cite the accompanying paper and this archived record."
+type: dataset
+authors:
+  - family-names: Qiqige
+    given-names: E
+    affiliation: "School of Fashion Management, Beijing Institute of Fashion Technology, Beijing, China"
+version: 1.0.0
+date-released: 2026-12-15
+license: ["CC-BY-4.0", "MIT"]
+doi: "10.5281/zenodo.XXXXXXX"   # TODO: 待 Zenodo 归档后替换为分配的 DOI
+repository-code: "https://github.com/USER/REPO"  # TODO: 替换为 GitHub 仓库地址
+keywords:
+  - digital wardrobe
+  - outfit recommendation
+  - ranking evaluation
+  - inter-annotator agreement
+  - Fleiss kappa
+  - Kendall tau
+references:
+  - type: article
+    title: "Outfit-Ranking Evaluation for Digital Wardrobes: Benchmark Construction and Agreement Analysis of Reference Labels"
+    authors:
+      - family-names: Qiqige
+        given-names: E
