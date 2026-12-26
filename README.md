@@ -1,11 +1,5 @@
 # Outfit-Ranking Benchmark for Digital Wardrobes — Archived Dataset and Analysis Scripts
 
-**Paper:** *Outfit-Ranking Evaluation for Digital Wardrobes: Benchmark Construction
-and Agreement Analysis of Reference Labels*
-
-**Author:** E Qiqige, School of Fashion Management, Beijing Institute of Fashion
-Technology, Beijing, China.
-
 ## Overview
 
 This repository archives the benchmark and analysis materials supporting the
@@ -74,10 +68,6 @@ reproduction steps. Sampling and resampling seeds are listed in
 
 ## Citation
 
-If you use this dataset, please cite the paper and this archived record. The
-Zenodo DOI and paper citation will be added to `CITATION.cff` once the archived
-record is minted.
+If you use this dataset, please cite the accompanying paper and this archived record; see CITATION.cff for citation metadata.
 
-## Contact
 
-Corresponding author: E Qiqige (Beijing Institute of Fashion Technology).
