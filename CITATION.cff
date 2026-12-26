@@ -3,11 +3,9 @@ title: "Outfit-Ranking Benchmark for Digital Wardrobes: Archived Dataset and Ana
 message: "If you use this dataset, please cite the accompanying paper and this archived record."
 type: dataset
 authors:
-  - family-names: Qiqige
-    given-names: E
-    affiliation: "School of Fashion Management, Beijing Institute of Fashion Technology, Beijing, China"
+  - family-names: Anonymous
 version: 1.0.1
-date-released: 2026-12-15
+date-released: 2026-12-26
 license: ["CC-BY-4.0", "MIT"]
 repository-code: "https://github.com/m62nz9r7ps-del/outfit-ranking-benchmark/releases/tag/v1.0.1"
 keywords:
@@ -17,9 +15,3 @@ keywords:
   - inter-annotator agreement
   - Fleiss kappa
   - Kendall tau
-references:
-  - type: article
-    title: "Outfit-Ranking Evaluation for Digital Wardrobes: Benchmark Construction and Agreement Analysis of Reference Labels"
-    authors:
-      - family-names: Qiqige
-        given-names: E
